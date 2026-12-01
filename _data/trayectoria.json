@@ -1,23 +1,14 @@
 {
   "titulo": "Trayectoria profesional",
-  "bajada": "Ingeniero en Informática · Magíster en Éticas Aplicadas (en curso) · Santiago de Chile",
+  "bajada": "Ingeniero en Informática · Candidato a Magíster en Éticas Aplicadas · Santiago de Chile",
   "nombre": "Alejandro E. Bustos Núñez",
   "intro": [
-    "Ingeniero en informática con más de 15 años desarrollando productos y servicios de alta complejidad en aerolíneas, legaltech y servicios sociales. He liderado equipos multi y transdisciplinares en proyectos de impacto transversal, empujando la sofisticación del proceso de diseño y desarrollo desde prácticas como la experiencia de usuario y la accesibilidad digital.",
-    "En los últimos años me dediqué a comprender mi quehacer profesional desde la filosofía y la ética. Estoy llevando un magíster en éticas aplicadas por dos razones: reconectar con la filosofía, que me interesó mucho en la adolescencia y a la que no le dediqué tiempo, y porque en las éticas aplicadas reside un balance muy necesario para la tecnología. Mi interés es navegar el espacio liminal entre ética y técnica, en los problemas emergentes de la tecnología digital de hoy."
+    "Ingeniero en informática con más de quince años diseñando y construyendo software para aerolíneas, legaltech y servicios sociales. En LATAM Airlines lideré técnicamente el sistema de diseño que sostenía más de 60 aplicaciones frontend y el trabajo de 160 profesionales. En Caja Los Andes dirigí el equipo de sistemas de diseño y la iniciativa de accesibilidad digital. Esa práctica me llevó a una pregunta que la ingeniería sola no responde: qué hace la tecnología que construimos con las personas y las instituciones que la usan.",
+    "Soy candidato a Magíster en Éticas Aplicadas por la Pontificia Universidad Católica de Chile. Mi tesis examina la soberanía digital y su relación con la legitimidad democrática, y participo como tesista en un proyecto FONDECYT sobre historia y filosofía de la inteligencia artificial. Trabajo en el cruce entre ética y técnica: analizo los problemas que plantea la tecnología digital y busco respuestas que un equipo de ingeniería pueda implementar."
   ],
   "trabajo": {
     "titulo": "Trabajo",
     "puestos": [
-      {
-        "cuando": "oct. 2023 – feb. 2025",
-        "cargo": "Ingeniero Asociado / Profesional",
-        "donde": "[Garage Labs](https://garagelabs.cl)",
-        "tareas": [
-          "Asesorar proyectos de software en diversas etapas, desde la concepción hasta la implementación, definiendo arquitecturas y stacks tecnológicos.",
-          "Promover prácticas de excelencia en el desarrollo para asegurar la calidad y la alineación estratégica de productos y servicios digitales."
-        ]
-      },
       {
         "cuando": "oct. 2023 – feb. 2025",
         "cargo": "Líder Técnico",
@@ -31,7 +22,7 @@
       },
       {
         "cuando": "abr. 2023 – nov. 2023",
-        "cargo": "Engineer Manager",
+        "cargo": "Engineering Manager",
         "donde": "[Webdox CLM](https://www.webdoxclm.com)",
         "tareas": [
           "Liderar una célula de desarrollo enfocada en la innovación de producto y el crecimiento de la startup.",
@@ -102,7 +93,7 @@
   "formacion": {
     "titulo": "Formación",
     "items": [
-      "**Magíster en Éticas Aplicadas**, 2025 (en curso) — [Pontificia Universidad Católica de Chile](https://www.uc.cl)",
+      "**Magíster en Éticas Aplicadas (candidato)**, 2025 — [Pontificia Universidad Católica de Chile](https://www.uc.cl)",
       "**Diploma en Inteligencia Artificial**, 2024 — [Pontificia Universidad Católica de Chile](https://www.uc.cl)",
       "**Diploma en Filosofía y Ciencias**, 2023 — [Universidad Alberto Hurtado](https://www.uahurtado.cl)",
       "**Ingeniero en Informática**, 2011 — [INACAP](https://www.inacap.cl)"
@@ -119,10 +110,10 @@
   "intereses": {
     "titulo": "Intereses",
     "items": [
-      "**Ética de la tecnología, las TIC y la inteligencia artificial**, por ser mi área de formación y mi pasión.",
+      "**Ética de la tecnología, las TIC y la inteligencia artificial**: cómo las decisiones de diseño y desarrollo afectan a personas e instituciones.",
       "**Filosofía moral**, parte esencial de las éticas aplicadas.",
       "**Métodos filosóficos**, en tanto sirven para abordar problemas complejos.",
-      "**Soberanía digital**, repensar la relación política sobre la tecnología."
+      "**Soberanía digital**: quién decide sobre la infraestructura tecnológica y con qué legitimidad."
     ],
     "nota": "Sobre esto escribo en [Investigación](/investigacion/). Y hay cosas sin las que uno no puede vivir: la música también ha sido parte importante de la mía, de forma apreciativa y expresiva — algo de eso está en [Obras](/obra/)."
   },

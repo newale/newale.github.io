@@ -6,8 +6,8 @@
    Reglas:
    - Máximo dos familias: --font-display (titulares) y --font-text (todo lo demás).
    - Ocho tamaños, de --text-sm a --text-display. Nada bajo 14px.
-   - Las MAYÚSCULAS se hacen solo con CSS (text-transform: uppercase en los
-     rótulos). El contenido se escribe siempre en mayúscula y minúscula normal.
+   - Sin conversión a MAYÚSCULAS: ni rótulos ni botones usan text-transform.
+     El contenido se escribe siempre en mayúscula y minúscula normal.
    Las fuentes se cargan con un <link> en layouts/base.html. */
 
 :root {
@@ -41,5 +41,5 @@
   /* Espaciado entre letras */
   --tracking-display: -0.03em;
   --tracking-tight: -0.015em;
-  --tracking-label: 0.08em; /* para rótulos en mayúsculas */
+  --tracking-label: 0.02em; /* rótulos y botones */
 }

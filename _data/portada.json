@@ -17,10 +17,8 @@
   "proyectos": {
     "titulo": "Proyectos",
     "rotulo": "Proyecto principal",
-    "accion": "Ver el proyecto →",
     "verProyecto": "Ver el proyecto",
-    "irSitio": "Ir al sitio web",
-    "sitioPrincipal": "Construyendo espacio público digital"
+    "irSitio": "Ir al sitio web"
   },
   "obra": {
     "titulo": "Obras",

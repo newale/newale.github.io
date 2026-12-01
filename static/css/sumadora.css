@@ -1,0 +1,182 @@
+/* Sumadora de cuatro bits (static/js/sumadora.js).
+   Un bit en 1 es un LED encendido: el color de acento. En 0, apagado. */
+
+.sumadora {
+  --sum-alto: var(--color-accent);
+  --sum-alto-suave: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  --sum-bajo: color-mix(in srgb, var(--color-text) 10%, transparent);
+  --sum-borde: var(--color-divider);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+.sum-app {
+  display: grid; gap: var(--space-4);
+  padding: var(--space-4); background: var(--color-surface);
+  border: 1px solid var(--sum-borde);
+}
+.sumadora p, .sumadora ul, .sumadora ol { margin: 0; }
+.sumadora > figcaption { margin-top: var(--space-2); }
+
+.sum-rotulo {
+  font-size: var(--text-sm); font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+
+/* LED --------------------------------------------------------------------- */
+.sum-bit {
+  display: inline-grid; place-items: center;
+  min-width: 1.6em; height: 1.6em; padding-inline: 0.2em;
+  font-family: var(--font-code); font-size: var(--text-sm); font-weight: var(--weight-strong);
+  background: var(--sum-bajo); color: var(--color-text);
+  border-radius: var(--radius-md);
+  transition: background-color 0.25s, color 0.25s;
+}
+.sum-bit[data-v="1"] { background: var(--sum-alto); color: var(--color-bg); }
+.sum-bit-vacio { background: transparent; outline: 1px dashed var(--sum-borde); outline-offset: -1px; color: var(--color-neutral-500); }
+
+/* Entradas ---------------------------------------------------------------- */
+.sum-entradas { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }
+.sum-mas { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1; padding-bottom: 6px; }
+.sum-digitos { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sum-digitos legend { padding: 0; margin-bottom: var(--space-1); }
+.sum-digitos-botones { display: flex; flex-wrap: wrap; gap: 3px; }
+.sum-digitos label { position: relative; }
+.sum-digitos input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.sum-digitos label span {
+  display: grid; place-items: center; width: 30px; height: 34px;
+  font-family: var(--font-code); font-size: var(--text-base);
+  border: 1px solid var(--sum-borde); background: var(--color-bg);
+}
+.sum-digitos input:checked + span { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+.sum-digitos input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.sum-digitos label:hover span { border-color: var(--color-text); }
+
+/* Circuitos --------------------------------------------------------------- */
+.sum-circuitos { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--sum-borde); }
+.sum-circuito-boton {
+  font: inherit; font-size: var(--text-sm); font-weight: var(--weight-strong);
+  padding: var(--space-2) var(--space-3); margin-bottom: -1px;
+  background: transparent; color: inherit; cursor: pointer;
+  border: 1px solid transparent; border-bottom-color: var(--sum-borde);
+}
+.sum-circuito-boton:hover { color: var(--color-accent); }
+.sum-circuito-boton[aria-pressed="true"] {
+  background: var(--color-bg); border-color: var(--sum-borde); border-bottom-color: var(--color-bg);
+  color: var(--color-text);
+}
+.sum-descripcion { max-width: 62ch; }
+.sum-costo { font-size: var(--text-sm); color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: calc(-1 * var(--space-3)) !important; }
+
+.sum-controles { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* Conversiones ------------------------------------------------------------ */
+.sum-conversiones { display: grid; gap: var(--space-2); }
+.sum-conv {
+  display: grid; grid-template-columns: 6.5em 2.2em 1.2em 1fr; align-items: end; gap: var(--space-2);
+  padding: var(--space-1) var(--space-2); border-left: 3px solid transparent;
+}
+.sum-conv.es-activa, .es-activa { background: var(--sum-alto-suave); }
+.sum-conv.es-activa { border-left-color: var(--sum-alto); }
+.sum-conv-nombre { font-size: var(--text-sm); font-weight: var(--weight-strong); padding-bottom: 4px; }
+.sum-conv-decimal { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1; text-align: right; padding-bottom: 2px; }
+.sum-conv-flecha { padding-bottom: 4px; color: var(--color-neutral-500); text-align: center; }
+.sum-conv-bits { display: flex; gap: 4px; }
+.sum-conv-bit { display: grid; justify-items: center; gap: 2px; }
+.sum-peso { font-family: var(--font-code); font-size: var(--text-sm); color: var(--color-neutral-600); }
+
+/* Dibujo ------------------------------------------------------------------ */
+.sum-dibujo { min-height: 6rem; }
+.sum-espera { color: color-mix(in srgb, var(--color-text) 65%, transparent); font-style: italic; padding: var(--space-4) 0; }
+
+.sum-celda-peso { font-size: var(--text-sm); color: var(--color-neutral-600); }
+.sum-celda-entradas, .sum-celda-salida, .sum-cla-senal { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); }
+.sum-celda-entradas > span { display: inline-flex; align-items: center; gap: 4px; }
+.sum-celda-salida { font-weight: var(--weight-strong); }
+
+/* Cadena: el acarreo entra por la derecha y sale por la izquierda. */
+.sum-cadena { display: flex; flex-direction: row-reverse; align-items: stretch; gap: 0; }
+.sum-celda {
+  flex: 1 1 0; min-width: 0; display: grid; gap: var(--space-1); align-content: start;
+  padding: var(--space-2); background: var(--color-bg); border: 1px solid var(--sum-borde);
+  transition: background-color 0.25s, border-color 0.25s;
+}
+.sum-celda.es-activa { border-color: var(--sum-alto); background: var(--sum-alto-suave); }
+.sum-acarreo {
+  flex: 0 0 auto; display: grid; justify-items: center; align-content: center; gap: 2px;
+  padding-inline: 4px; font-size: var(--text-sm); color: var(--color-neutral-600);
+}
+.sum-acarreo-nombre { font-family: var(--font-code); }
+.sum-flecha::before { content: "←"; }
+.sum-acarreo.es-alto .sum-flecha { color: var(--sum-alto); }
+
+.sumadora .sum-puertas { border-collapse: collapse; font-size: var(--text-sm); width: 100%; }
+.sumadora .sum-puertas th, .sumadora .sum-puertas td { border: 0; background: none; padding: 1px 2px; text-align: left; font-weight: var(--weight-regular); white-space: nowrap; }
+.sum-puertas th { font-family: var(--font-code); color: var(--color-neutral-600); }
+.sum-puertas td:last-child { text-align: right; }
+.sum-puertas tr.es-alto td:nth-child(2) { color: var(--sum-alto); }
+
+.sum-nand-mini { display: grid; grid-template-columns: repeat(3, 14px); gap: 3px; padding-block: var(--space-1); }
+.sum-nand-punto { width: 14px; height: 14px; border-radius: 50%; outline: 1px dashed var(--sum-borde); outline-offset: -1px; }
+.sum-nand-punto.es-visto { outline: 0; background: var(--sum-bajo); }
+.sum-nand-punto.es-visto[data-v="1"] { background: var(--sum-alto); }
+.sum-nand-cuenta { font-size: var(--text-sm); color: var(--color-neutral-600); }
+
+.sum-detalle { margin-top: var(--space-3); padding: var(--space-3); background: var(--color-bg); border: 1px solid var(--sum-borde); display: grid; gap: var(--space-2); }
+.sum-nand-grupos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.sum-nand-grupo ul { list-style: none; padding: 0; display: grid; gap: 4px; margin-top: var(--space-1) !important; }
+.sum-nand-grupo li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: var(--text-sm); }
+.sum-nand-op { font-family: var(--font-code); }
+.sum-nand-igual { color: var(--color-neutral-600); flex: 1; }
+
+/* Anticipación de acarreo. */
+.sum-cla { display: grid; gap: var(--space-2); }
+.sum-cla-fila { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); padding: var(--space-1); }
+.sum-cla-col { display: grid; gap: var(--space-1); padding: var(--space-2); background: var(--color-bg); border: 1px solid var(--sum-borde); }
+.sum-cla-unidad { padding: var(--space-3); background: var(--color-bg); border: 1px solid var(--sum-borde); display: grid; gap: var(--space-2); }
+.sum-cla-unidad.es-activa { border-color: var(--sum-alto); }
+.sum-cla-unidad ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+.sum-cla-unidad li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-family: var(--font-code); font-size: var(--text-sm); }
+.sum-cla-c { font-weight: var(--weight-strong); }
+.sum-cla-terminos { flex: 1; min-width: 0; }
+.sum-termino { white-space: nowrap; padding: 0 2px; }
+.sum-termino.es-alto { background: var(--sum-alto); color: var(--color-bg); }
+
+/* En serie. */
+.sum-serie { display: grid; gap: var(--space-3); }
+.sum-serie-regs { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.sum-reg { display: grid; gap: var(--space-1); }
+.sum-reg-celdas { display: flex; gap: 4px; }
+.sum-reg-celdas .es-usado { opacity: 0.35; }
+.sum-reg-celdas .es-actual { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--sum-alto); }
+.sum-serie-centro { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.sum-serie-caja { display: grid; gap: var(--space-1); align-content: start; padding: var(--space-2) var(--space-3); background: var(--color-bg); border: 1px solid var(--sum-borde); }
+.sum-serie-caja.es-activa { border-color: var(--sum-alto); background: var(--sum-alto-suave); }
+.sum-pulsos { display: flex; gap: 6px; padding-block: 4px; }
+.sum-pulso { width: 14px; height: 14px; border: 1px solid var(--sum-borde); }
+.sum-pulso.es-dado { background: var(--color-text); border-color: var(--color-text); }
+
+/* Desarrollo -------------------------------------------------------------- */
+.sum-desarrollo { display: grid; gap: var(--space-2); border-top: 1px solid var(--sum-borde); padding-top: var(--space-3); }
+.sum-registro { padding-left: 1.4em; display: grid; gap: var(--space-2); font-size: var(--text-base); line-height: var(--leading-normal); }
+.sum-registro li { color: color-mix(in srgb, var(--color-text) 72%, transparent); }
+.sum-registro li.es-actual { color: var(--color-text); }
+.sum-registro-vacio { list-style: none; margin-left: -1.4em; font-style: italic; }
+.sum-registro code { font-family: var(--font-code); font-size: 0.9em; }
+
+/* Teléfono: la cadena se apila; el acarreo baja de una columna a la siguiente. */
+@media (max-width: 640px) {
+  .sum-app { padding: var(--space-3); }
+  .sum-cadena { flex-direction: column; }
+  .sum-celda { grid-template-columns: 1fr auto; column-gap: var(--space-3); }
+  .sum-celda .sum-celda-peso, .sum-celda .sum-celda-entradas { grid-column: 1 / -1; }
+  .sum-acarreo { grid-auto-flow: column; justify-content: start; padding: 4px var(--space-2); }
+  .sum-flecha::before { content: "↓"; }
+  .sum-nand-grupos { grid-template-columns: 1fr; }
+  .sum-cla-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sum-conv { grid-template-columns: 5.2em 1.8em 1em 1fr; gap: var(--space-1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sum-bit, .sum-celda { transition: none; }
+}

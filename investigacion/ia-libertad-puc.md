@@ -5,6 +5,7 @@ resumen: "Por qué la libertad frente a la IA no se juega en reglas éticas sino
 draft: false
 imagen: "/static/imagenes/seminarios-educacion-ia/garabit.png"
 tipo: seminario
+borrador: false
 ---
 
 **Contexto**

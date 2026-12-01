@@ -5,31 +5,41 @@ description: "Tecnocooperativa, la cooperativa de tecnología, y proyectos de el
 navActiva: proyectos
 ---
 
-{% include "components/cabecera.html", titulo: paginas.proyectos.titulo, bajada: paginas.proyectos.bajada, archivo: "paginas", ruta: "proyectos" %}
+{% include "components/cabecera.html", titulo: paginas.proyectos.titulo, bajada: paginas.proyectos.bajada %}
 
 <section class="bloque" aria-labelledby="titulo-fichas">
-  <h2 class="bloque-titulo" id="titulo-fichas">{{ paginas.proyectos.fichas.titulo | editable: "paginas", "proyectos.fichas.titulo" }}</h2>
-  <p class="bloque-bajada">{{ paginas.proyectos.fichas.bajada | editable: "paginas", "proyectos.fichas.bajada" }}</p>
+  <h2 class="bloque-titulo" id="titulo-fichas">{{ paginas.proyectos.fichas.titulo }}</h2>
+  <p class="bloque-bajada">{{ paginas.proyectos.fichas.bajada }}</p>
   {%- assign principal = collections.fichas | first %}
-  <a class="recuadro" href="{{ principal.url }}">
+  <div class="recuadro recuadro-enlazado">
     <div>
-      <span class="rotulo">{{ paginas.proyectos.fichas.rotulo | editable: "paginas", "proyectos.fichas.rotulo" }}</span>
-      <h3 class="recuadro-titulo">{{ principal.data.title | editableFm: principal.inputPath, "title" }}</h3>
+      <span class="rotulo">{{ paginas.proyectos.fichas.rotulo }}</span>
+      <h3 class="recuadro-titulo"><a class="recuadro-enlace" href="{{ principal.url }}">{{ principal.data.title }}</a></h3>
     </div>
     <div>
-      <p class="recuadro-texto">{{ principal.data.resumen | editableFm: principal.inputPath, "resumen" }}</p>
-      <span class="leer-mas">Ver el proyecto →</span>
+      <p class="recuadro-texto">{{ principal.data.resumen }}</p>
+      <p class="recuadro-acciones">
+        <a class="btn btn-primary" href="{{ principal.url }}">{{ principal.data.accionTexto | default: "Ver el proyecto" }}</a>
+        {%- if principal.data.otroSitio %}
+        <a class="btn btn-secondary" href="{{ principal.data.otroSitio }}" target="_blank" rel="noopener">{{ principal.data.otroSitioTexto | default: "Ir al sitio web" }}</a>
+        {%- elsif principal.data.sitio %}
+        <a class="btn btn-secondary" href="{{ principal.data.sitio }}" target="_blank" rel="noopener">{{ principal.data.sitioTexto | default: "Ir al sitio web" }}</a>
+        {%- endif %}
+      </p>
     </div>
-  </a>
-  <p class="recuadro-acciones"><a class="btn btn-secondary" href="{{ principal.data.sitio }}" target="_blank" rel="noopener">Ir al sitio web</a></p>
+  </div>
   <div class="grid-tarjetas grid-tres">
     {%- for e in collections.fichas offset: 1 %}
     <div class="card">
-      <a class="card-title" href="{{ e.url }}">{{ e.data.title | editableFm: e.inputPath, "title" }}</a>
-      {% if e.data.resumen %}<p class="card-body">{{ e.data.resumen | editableFm: e.inputPath, "resumen" }}</p>{% endif %}
-      <p class="card-enlaces">
-        <a class="btn btn-secondary" href="{{ e.url }}">Ver el proyecto</a>
-        {% if e.data.sitio %}<a class="btn btn-primary" href="{{ e.data.sitio }}" target="_blank" rel="noopener">Ir al sitio web</a>{% endif %}
+      <a class="card-title" href="{{ e.url }}">{{ e.data.title }}</a>
+      {% if e.data.resumen %}<p class="card-body">{{ e.data.resumen }}</p>{% endif %}
+      <p class="card-enlaces card-enlaces-bloque">
+        {%- if e.data.sitio %}
+        <a class="btn btn-primary" href="{{ e.data.sitio }}" target="_blank" rel="noopener">{{ e.data.sitioTexto | default: "Ir al sitio web" }}</a>
+        <a class="btn btn-secondary" href="{{ e.url }}">{{ e.data.accionTexto | default: "Ver el proyecto" }}</a>
+        {%- else %}
+        <a class="btn btn-primary" href="{{ e.url }}">{{ e.data.accionTexto | default: "Ver el proyecto" }}</a>
+        {%- endif %}
       </p>
     </div>
     {%- endfor %}

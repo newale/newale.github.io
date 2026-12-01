@@ -20,60 +20,68 @@ navActiva: inicio
 <section class="portada">
   <div class="portada-grilla">
     <div>
-      <h1 class="portada-nombre">{{ portada.nombre | editable: "portada", "nombre" }}</h1>
-      <p class="portada-bajada">{{ portada.bajada | editable: "portada", "bajada" }}</p>
-      <p class="portada-texto">{{ portada.parrafos[0] | editable: "portada", "parrafos.0" }}</p>
-      <p class="portada-texto">{{ portada.parrafos[1] | editable: "portada", "parrafos.1" }}</p>
-      <p class="portada-texto">{{ portada.parrafos[2] | editable: "portada", "parrafos.2" }}</p>
-      <p class="portada-acciones"><a class="btn btn-primary" href="/trayectoria/">{{ portada.trayectoria | editable: "portada", "trayectoria" }}</a></p>
+      <h1 class="portada-nombre">{{ portada.nombre }}</h1>
+      <p class="portada-bajada">{{ portada.bajada }}</p>
+      <p class="portada-texto">{{ portada.parrafos[0] }}</p>
+      <p class="portada-texto">{{ portada.parrafos[1] }}</p>
+      <p class="portada-texto">{{ portada.parrafos[2] }}</p>
+      <p class="portada-acciones"><a class="btn btn-primary" href="/trayectoria/">{{ portada.trayectoria }}</a></p>
     </div>
   </div>
 </section>
 
 <section class="franja" aria-labelledby="franja-investigacion">
   <div class="franja-cabecera">
-    <h2 class="franja-titulo" id="franja-investigacion"><a href="/investigacion/">{{ portada.investigacion.titulo | editable: "portada", "investigacion.titulo" }}</a></h2>
-    <a class="franja-ver" href="/investigacion/">{{ portada.verTodo | editable: "portada", "verTodo" }}</a>
+    <h2 class="franja-titulo" id="franja-investigacion"><a href="/investigacion/">{{ portada.investigacion.titulo }}</a></h2>
+    <a class="franja-ver" href="/investigacion/">{{ portada.verTodo }}</a>
   </div>
   <a class="recuadro" href="/soberania-digital/">
     <div>
-      <span class="rotulo">{{ portada.investigacion.rotulo | editable: "portada", "investigacion.rotulo" }}</span>
-      <h3 class="recuadro-titulo">{{ tesis.titulo | editable: "tesis/es", "titulo" }}</h3>
+      <span class="rotulo">{{ portada.investigacion.rotulo }}</span>
+      <h3 class="recuadro-titulo">{{ tesis.titulo }}</h3>
     </div>
     <div>
-      <p class="recuadro-texto">{{ portada.investigacion.texto | editable: "portada", "investigacion.texto" }}</p>
-      <span class="leer-mas">{{ portada.investigacion.accion | editable: "portada", "investigacion.accion" }}</span>
+      <p class="recuadro-texto">{{ portada.investigacion.texto }}</p>
+      <span class="leer-mas">{{ portada.investigacion.accion }}</span>
     </div>
   </a>
 </section>
 
 <section class="franja" aria-labelledby="franja-proyectos">
   <div class="franja-cabecera">
-    <h2 class="franja-titulo" id="franja-proyectos"><a href="/proyectos/">{{ portada.proyectos.titulo | editable: "portada", "proyectos.titulo" }}</a></h2>
-    <a class="franja-ver" href="/proyectos/">{{ portada.verTodo | editable: "portada", "verTodo" }}</a>
+    <h2 class="franja-titulo" id="franja-proyectos"><a href="/proyectos/">{{ portada.proyectos.titulo }}</a></h2>
+    <a class="franja-ver" href="/proyectos/">{{ portada.verTodo }}</a>
   </div>
   {%- assign principal = collections.fichas | first %}
   <div class="recuadro recuadro-enlazado">
     <div>
-      <span class="rotulo">{{ portada.proyectos.rotulo | editable: "portada", "proyectos.rotulo" }}</span>
-      <h3 class="recuadro-titulo"><a class="recuadro-enlace" href="{{ principal.url }}">{{ principal.data.title | editableFm: principal.inputPath, "title" }}</a></h3>
+      <span class="rotulo">{{ portada.proyectos.rotulo }}</span>
+      <h3 class="recuadro-titulo"><a class="recuadro-enlace" href="{{ principal.url }}">{{ principal.data.title }}</a></h3>
     </div>
     <div>
-      <p class="recuadro-texto">{{ principal.data.resumen | editableFm: principal.inputPath, "resumen" }}</p>
-      <span class="leer-mas">{{ portada.proyectos.accion | editable: "portada", "proyectos.accion" }}</span>
-      {%- if principal.data.sitio %}
-      <p class="recuadro-acciones"><a class="btn" href="{{ principal.data.sitio }}" target="_blank" rel="noopener">{{ portada.proyectos.sitioPrincipal | editable: "portada", "proyectos.sitioPrincipal" }}</a></p>
-      {%- endif %}
+      <p class="recuadro-texto">{{ principal.data.resumen }}</p>
+      <p class="recuadro-acciones">
+        <a class="btn btn-primary" href="{{ principal.url }}">{{ principal.data.accionTexto | default: portada.proyectos.verProyecto }}</a>
+        {%- if principal.data.otroSitio %}
+        <a class="btn btn-secondary" href="{{ principal.data.otroSitio }}" target="_blank" rel="noopener">{{ principal.data.otroSitioTexto | default: portada.proyectos.irSitio }}</a>
+        {%- elsif principal.data.sitio %}
+        <a class="btn btn-secondary" href="{{ principal.data.sitio }}" target="_blank" rel="noopener">{{ principal.data.sitioTexto | default: portada.proyectos.irSitio }}</a>
+        {%- endif %}
+      </p>
     </div>
   </div>
   <div class="grid-tarjetas grid-tres">
     {%- for e in collections.fichas offset: 1 %}
     <div class="card">
-      <a class="card-title" href="{{ e.url }}">{{ e.data.title | editableFm: e.inputPath, "title" }}</a>
-      {% if e.data.resumen %}<p class="card-body">{{ e.data.resumen | editableFm: e.inputPath, "resumen" }}</p>{% endif %}
-      <p class="card-enlaces">
-        <a class="btn btn-secondary" href="{{ e.url }}">{{ portada.proyectos.verProyecto | editable: "portada", "proyectos.verProyecto" }}</a>
-        {% if e.data.sitio %}<a class="btn btn-primary" href="{{ e.data.sitio }}" target="_blank" rel="noopener">{{ portada.proyectos.irSitio | editable: "portada", "proyectos.irSitio" }}</a>{% endif %}
+      <a class="card-title" href="{{ e.url }}">{{ e.data.title }}</a>
+      {% if e.data.resumen %}<p class="card-body">{{ e.data.resumen }}</p>{% endif %}
+      <p class="card-enlaces card-enlaces-bloque">
+        {%- if e.data.sitio %}
+        <a class="btn btn-primary" href="{{ e.data.sitio }}" target="_blank" rel="noopener">{{ e.data.sitioTexto | default: portada.proyectos.irSitio }}</a>
+        <a class="btn btn-secondary" href="{{ e.url }}">{{ e.data.accionTexto | default: portada.proyectos.verProyecto }}</a>
+        {%- else %}
+        <a class="btn btn-primary" href="{{ e.url }}">{{ e.data.accionTexto | default: portada.proyectos.verProyecto }}</a>
+        {%- endif %}
       </p>
     </div>
     {%- endfor %}
@@ -82,10 +90,10 @@ navActiva: inicio
 
 <section class="franja" aria-labelledby="franja-obra">
   <div class="franja-cabecera">
-    <h2 class="franja-titulo" id="franja-obra"><a href="/obra/">{{ portada.obra.titulo | editable: "portada", "obra.titulo" }}</a></h2>
-    <a class="franja-ver" href="/obra/">{{ portada.verTodo | editable: "portada", "verTodo" }}</a>
+    <h2 class="franja-titulo" id="franja-obra"><a href="/obra/">{{ portada.obra.titulo }}</a></h2>
+    <a class="franja-ver" href="/obra/">{{ portada.verTodo }}</a>
   </div>
-  <h3 class="franja-subtitulo franja-subtitulo-primero">{{ portada.obra.musica | editable: "portada", "obra.musica" }}</h3>
+  <h3 class="franja-subtitulo franja-subtitulo-primero">{{ portada.obra.musica }}</h3>
   <div class="discos">
     {%- for disco in obra.musica %}
     <a class="disco" href="/obra/#{{ disco.slug }}">
@@ -96,19 +104,19 @@ navActiva: inicio
     </a>
     {%- endfor %}
   </div>
-  <h3 class="franja-subtitulo">{{ portada.obra.audios | editable: "portada", "obra.audios" }}</h3>
+  <h3 class="franja-subtitulo">{{ portada.obra.audios }}</h3>
   <div class="grid-tarjetas grid-dos">
     {%- for audio in obra.audios %}
     <div class="card">
       <span class="card-title">{{ audio.nombre }}</span>
       <p class="card-body">{{ audio.descripcion }}</p>
       <p class="card-enlaces">
-        <a class="btn btn-primary" href="{{ audio.url }}" target="_blank" rel="noopener">{{ portada.obra.escuchar | editable: "portada", "obra.escuchar" }}</a>
+        <a class="btn btn-primary" href="{{ audio.url }}" target="_blank" rel="noopener">{{ portada.obra.escuchar }}</a>
       </p>
     </div>
     {%- endfor %}
   </div>
-  <h3 class="franja-subtitulo">{{ portada.obra.cuentos | editable: "portada", "obra.cuentos" }}</h3>
+  <h3 class="franja-subtitulo">{{ portada.obra.cuentos }}</h3>
   <div class="grid-tarjetas grid-dos">
     {%- for cuento in obra.cuentos %}
     {%- if cuento.url != "" %}
@@ -117,7 +125,7 @@ navActiva: inicio
     </a>
     {%- else %}
     <div class="card">
-      <span class="card-kicker">{{ portada.obra.pronto | editable: "portada", "obra.pronto" }}</span>
+      <span class="card-kicker">{{ portada.obra.pronto }}</span>
       <span class="card-title">{{ cuento.titulo }}</span>
     </div>
     {%- endif %}

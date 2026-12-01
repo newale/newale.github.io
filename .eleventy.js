@@ -1,4 +1,4 @@
-const editar = require("eleventy-plugin-editar");
+const markdownIt = require("markdown-it");
 
 const esPublicado = (item) => item.data.draft !== true;
 
@@ -13,11 +13,23 @@ const aLista = (tags) => {
 
 module.exports = function (eleventyConfig) {
   // Archivos del repo que no son páginas del sitio.
-  ["README.md", "CHANGELOG.md", "paquetes/**"].forEach((f) => eleventyConfig.ignores.add(f));
+  ["README.md", "CHANGELOG.md"].forEach((f) => eleventyConfig.ignores.add(f));
 
-  // `npm run editar`: los textos marcados con `| editable` se editan en el
-  // navegador y se guardan en _data. En el build no deja rastro.
-  eleventyConfig.addPlugin(editar, { activo: process.env.EDITAR === "1" });
+  // Markdown en línea (negritas, cursivas, enlaces) para los textos de _data.
+  // Los enlaces externos se abren en otra pestaña.
+  const mdEnLinea = markdownIt({ html: true });
+  const abrirEnlace =
+    mdEnLinea.renderer.rules.link_open || ((t, i, o, e, self) => self.renderToken(t, i, o));
+  mdEnLinea.renderer.rules.link_open = (tokens, i, opciones, env, self) => {
+    if (/^https?:\/\//.test(tokens[i].attrGet("href") || "")) {
+      tokens[i].attrSet("target", "_blank");
+      tokens[i].attrSet("rel", "noopener");
+    }
+    return abrirEnlace(tokens, i, opciones, env, self);
+  };
+  eleventyConfig.addFilter("md", (texto) =>
+    typeof texto === "string" ? mdEnLinea.renderInline(texto) : texto
+  );
 
   eleventyConfig.addPassthroughCopy("static/css");
   eleventyConfig.addPassthroughCopy("static/images");
@@ -100,7 +112,19 @@ module.exports = function (eleventyConfig) {
     return new Date(date).toLocaleDateString("es-CL", { month: "short", year: "numeric", timeZone: "UTC" });
   });
 
-  // Contenido de /soberania-digital/: cada archivo .md es un bloque editable
+  // `revision` en el frontmatter: "2026-11" o una fecha completa. Solo importa
+  // el mes. `mesIso` da "2026-11" para <time datetime>; `mesAnio`, "noviembre de 2026".
+  const mesIso = (valor) =>
+    (valor instanceof Date ? valor.toISOString() : String(valor)).slice(0, 7);
+  eleventyConfig.addFilter("mesIso", mesIso);
+  eleventyConfig.addFilter("mesAnio", (valor) => {
+    const [anio, mes] = mesIso(valor).split("-").map(Number);
+    return new Date(Date.UTC(anio, mes - 1, 1)).toLocaleDateString("es-CL", {
+      month: "long", year: "numeric", timeZone: "UTC",
+    });
+  });
+
+  // Contenido de /soberania-digital/: cada archivo .md es un bloque
   // (nodo, término del glosario, criterio…) y se ordena con `orden`.
   ["bloques", "nodos", "glosario", "criterios", "objeciones", "tiempo"].forEach((carpeta) => {
     eleventyConfig.addCollection(`soberania_${carpeta}`, (collectionApi) =>

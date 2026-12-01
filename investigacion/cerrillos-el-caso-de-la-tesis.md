@@ -19,9 +19,9 @@ En la página de la tesis puedes [aplicar las tres condiciones de autoridad leg�
 
 ## En la audioteca
 
-Parte de la información sobre Cerrillos también está en audio, en la [audioteca de la cooperativa](https://audioteca.tecnocooperativa.cl/usuario-aebn/panorama-digital-en-chile):
+Parte de la información sobre Cerrillos también está en audio, en la [audioteca de la cooperativa](https://audioteca.tecnocooperativa.cl/aebn/panorama-digital-en-chile):
 
 - La serie **[Panorama digital en Chile](/investigacion/panorama-digital-en-chile/)**, un podcast sobre la actualidad digital del país: protección de datos, inteligencia artificial, infraestructura y conectividad.
-- Dentro de ella, un episodio sobre este caso: **[Actualidad sobre el datacenter de Google en Cerrillos](https://audioteca.tecnocooperativa.cl/usuario-aebn/panorama-digital-en-chile/actualidad-sobre-el-datacenter-de-google-en-cerrillos)**.
+- Dentro de ella, un episodio sobre este caso: **[Actualidad sobre el datacenter de Google en Cerrillos](https://audioteca.tecnocooperativa.cl/aebn/panorama-digital-en-chile/actualidad-sobre-el-datacenter-de-google-en-cerrillos)**.
 
 <!-- completar: la información adicional sobre Cerrillos que se va a sumar acá -->

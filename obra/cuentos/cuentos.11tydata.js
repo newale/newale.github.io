@@ -2,6 +2,9 @@
 module.exports = {
   layout: "layouts/entrada.html",
   seccion: "obra",
+  // Todas las entradas se publican como borrador: se ven en el sitio con una
+  // etiqueta y un aviso. `borrador: false` en el frontmatter lo quita.
+  borrador: true,
 
   eleventyComputed: {
     // Los borradores se ven en `npm run dev` pero no se construyen para el sitio

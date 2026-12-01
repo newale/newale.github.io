@@ -5,6 +5,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
   <link rel="stylesheet" href="/static/css/tokens.css">
   <link rel="stylesheet" href="/static/css/sitio.css">
+  {%- for hoja in estilos %}
+  <link rel="stylesheet" href="{{ hoja }}">
+  {%- endfor %}
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -17,5 +20,8 @@
   <div class="contenedor">
     {% include "components/footer.html" %}
   </div>
+  {%- for script in scripts %}
+  <script src="{{ script }}" defer></script>
+  {%- endfor %}
 </body>
 </html>

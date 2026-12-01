@@ -109,7 +109,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 16px 40px; }
   margin-top: calc(clamp(28px, 7svh, 80px) + 2 * 14px * 1.6 + 2px + clamp(18px, 3.4svh, 36px));
 }
 .abstract { background: var(--panel); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); border: 1px solid var(--linea); padding: 22px 24px 18px; }
-.abstract h2 { font: 700 14px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 14px; color: var(--tinta-2); }
+.abstract h2 { font: 700 14px/1 var(--mono); letter-spacing: .1em; margin-bottom: 14px; color: var(--tinta-2); }
 .abstract p { font-size: 15.5px; line-height: 1.55; text-align: justify; hyphens: auto; margin-bottom: .7em; }
 .abstract .claves { font-size: 14.5px; text-align: left; margin: 10px 0 0; }
 
@@ -126,7 +126,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 16px 40px; }
 .bloque { margin-top: clamp(40px, 8vh, 96px); }
 .bloque h2 { font-size: clamp(28px, 4.2vw, 46px); letter-spacing: -.02em; margin-bottom: 16px; text-wrap: balance; }
 .bloque-intro { max-width: 40em; font-size: 19px; color: var(--tinta-2); background: var(--panel); }
-.rotulo { font: 600 14px/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 8px; }
+.rotulo { font: 600 14px/1.5 var(--mono); letter-spacing: .04em; color: var(--tinta-2); margin: 0 0 8px; }
 
 /* ── red de proyectos (anisomorfa: sin centro, cada nodo con su forma) ── */
 .red { margin: 10px 0 8px; }
@@ -190,11 +190,11 @@ svg text { font: 14px var(--mono); fill: var(--tinta); }
 .r-et .num, .slider .num { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-right: 8px; font: 700 14px var(--mono); background: var(--tinta); color: var(--bg); }
 .r-et .num { margin-right: 0; flex: none; }
 .chips { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.chips legend, .campo > span { font: 600 14px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-2); padding: 0; margin-bottom: 8px; }
+.chips legend, .campo > span { font: 600 14px var(--mono); letter-spacing: .04em; color: var(--tinta-2); padding: 0; margin-bottom: 8px; }
 .chip { font: 600 14px/1.3 var(--mono); padding: 9px 12px; cursor: pointer; text-align: left; background: transparent; color: var(--tinta); border: 1px solid var(--linea-fuerte); transition: background .15s; }
 .chip:hover { background: color-mix(in srgb, var(--cian) 14%, transparent); }
 .chip[aria-pressed="true"] { background: var(--tinta); color: var(--bg); border-color: var(--tinta); }
-.etiqueta-caso { display: inline-block; font: 700 14px var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 3px 8px; margin-bottom: 8px; border: 1px solid currentColor; }
+.etiqueta-caso { display: inline-block; font: 700 14px var(--mono); letter-spacing: .04em; padding: 3px 8px; margin-bottom: 8px; border: 1px solid currentColor; }
 .etiqueta-caso.real { color: var(--cian); }
 .etiqueta-caso.ficticio { color: var(--magenta); }
 .caso-titulo { font-size: 24px; margin-bottom: 8px; }
@@ -207,7 +207,7 @@ select { width: 100%; font: 14px var(--mono); padding: 10px; color: var(--tinta)
 .slider output { font: 700 14px var(--mono); color: var(--cian); min-width: 1.5em; text-align: right; }
 input[type=range] { width: 100%; accent-color: var(--cian); margin: 0; }
 .lectura { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 32px; }
-.lectura div span { display: block; font: 600 14px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 4px; }
+.lectura div span { display: block; font: 600 14px var(--mono); letter-spacing: .04em; color: var(--tinta-2); margin-bottom: 4px; }
 .lectura div b { font-size: 15px; line-height: 1.3; display: block; }
 .app-pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; margin-top: 22px; }
 .app-pie .nota { margin: 0; }

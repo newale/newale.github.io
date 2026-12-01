@@ -3,6 +3,7 @@ title: "Una ética de la operación: los límites hilemórficos de la ética apl
 date: 2026-11-09
 resumen: "Principios, capacidades, marcos de IA y regulaciones comparten una misma figura: una norma activa que se imprime sobre una materia pasiva. Qué se pierde con esa figura y qué podría ser una ética que llegue a tiempo a la operación."
 tipo: ensayo
+draft: true
 tags:
   - ética
   - filosofía de la técnica

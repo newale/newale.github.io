@@ -42,6 +42,7 @@ tags:
   - un-tag
   - otro-tag
 draft: false             # true la deja fuera del sitio publicado
+borrador: false          # por defecto es true: se publica con aviso de borrador
 ---
 ```
 

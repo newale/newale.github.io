@@ -32,26 +32,26 @@ navActiva: trayectoria
 </script>
 
 {%- assign tr = trayectoria -%}
-{% include "components/cabecera.html", titulo: tr.titulo, bajada: tr.bajada, archivo: "trayectoria" %}
+{% include "components/cabecera.html", titulo: tr.titulo, bajada: tr.bajada %}
 
 <div class="perfil">
 <div class="perfil-principal">
-  <span class="rotulo">{{ tr.nombre | editable: "trayectoria", "nombre" }}</span>
+  <span class="rotulo">{{ tr.nombre }}</span>
   {%- for p in tr.intro %}
-  <p class="perfil-intro">{{ p | editable: "trayectoria", "intro", forloop.index0 }}</p>
+  <p class="perfil-intro">{{ p }}</p>
   {%- endfor %}
 
   <section class="perfil-bloque">
-    <h2>{{ tr.trabajo.titulo | editable: "trayectoria", "trabajo.titulo" }}</h2>
+    <h2>{{ tr.trabajo.titulo }}</h2>
     {%- for puesto in tr.trabajo.puestos %}
     {%- assign i = forloop.index0 %}
     <div class="puesto">
-      <p class="puesto-cuando">{{ puesto.cuando | editable: "trayectoria", "trabajo.puestos", i, "cuando" }}</p>
-      <h3>{{ puesto.cargo | editable: "trayectoria", "trabajo.puestos", i, "cargo" }}</h3>
-      <p class="puesto-donde">{{ puesto.donde | editableMd: "trayectoria", "trabajo.puestos", i, "donde" }}</p>
+      <p class="puesto-cuando">{{ puesto.cuando }}</p>
+      <h3>{{ puesto.cargo }}</h3>
+      <p class="puesto-donde">{{ puesto.donde | md }}</p>
       <ul>
         {%- for tarea in puesto.tareas %}
-        <li>{{ tarea | editableMd: "trayectoria", "trabajo.puestos", i, "tareas", forloop.index0 }}</li>
+        <li>{{ tarea | md }}</li>
         {%- endfor %}
       </ul>
     </div>
@@ -64,20 +64,20 @@ navActiva: trayectoria
   {%- for b in bloques %}
   {%- assign bloque = tr[b] %}
   <section class="perfil-bloque">
-    <h2>{{ bloque.titulo | editable: "trayectoria", b, "titulo" }}</h2>
+    <h2>{{ bloque.titulo }}</h2>
     <ul class="lista-simple">
       {%- for item in bloque.items %}
-      <li>{{ item | editableMd: "trayectoria", b, "items", forloop.index0 }}</li>
+      <li>{{ item | md }}</li>
       {%- endfor %}
     </ul>
     {%- if bloque.nota %}
-    <p>{{ bloque.nota | editableMd: "trayectoria", b, "nota" }}</p>
+    <p>{{ bloque.nota | md }}</p>
     {%- endif %}
   </section>
   {%- endfor %}
 
   <section class="perfil-bloque">
-    <h2>{{ tr.contacto.titulo | editable: "trayectoria", "contacto.titulo" }}</h2>
+    <h2>{{ tr.contacto.titulo }}</h2>
     <div class="enlaces-perfil">
       <a class="btn btn-secondary" href="{{ site.github }}" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-secondary" href="{{ site.orcid }}" target="_blank" rel="noopener">ORCID</a>

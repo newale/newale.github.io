@@ -21,26 +21,36 @@ eleventyComputed:
 }
 </script>
 
-<article class="entrada"{{ page.inputPath | editarMarkdown }}>
+<article class="entrada">
   <header class="entrada-cabecera">
     <p class="rotulo">
       <a href="{{ urlSeccion }}">{{ seccion | nombreSeccion }}</a>
       {%- if tipo and tipo != "proyecto" %} · <span class="rotulo-acento">{{ tipo | nombreTipo }}</span>{% endif %}
     </p>
 
-    <h1>{{ title | editableFm: page.inputPath, "title" }}</h1>
+    <h1>{{ title }}</h1>
 
-    {% if resumen %}<p class="entrada-dek">{{ resumen | editableFm: page.inputPath, "resumen" }}</p>{% endif %}
+    {% if resumen %}<p class="entrada-dek">{{ resumen }}</p>{% endif %}
 
     <p class="entrada-meta">
       {%- unless tipo == "proyecto" %}<time datetime="{{ date | isoDate }}">{{ date | formattedDate }}</time>{% endunless %}
+      {%- if revision and borrador != true %}<span class="entrada-revision">Revisado en <time datetime="{{ revision | mesIso }}">{{ revision | mesAnio }}</time></span>{% endif %}
       {%- assign temas = tags | listaTags -%}
       {%- for tema in temas %}<span class="entrada-tema">{{ tema }}</span>{% endfor %}
-      {%- if draft %}<span class="tag-borrador">borrador</span>{% endif %}
+      {%- if draft or borrador %}<span class="tag-borrador">Borrador</span>{% endif %}
     </p>
 
+    {%- if borrador %}
+    <p class="aviso-borrador" role="note">Este texto es un borrador: su contenido puede cambiar sustancialmente.</p>
+    {%- endif %}
+
     {%- if sitio %}
-    <p class="entrada-acciones"><a class="btn btn-primary" href="{{ sitio }}" target="_blank" rel="noopener">{{ sitioTexto | default: "Ir al sitio web" }}</a></p>
+    <p class="entrada-acciones">
+      <a class="btn btn-primary" href="{{ sitio }}" target="_blank" rel="noopener">{{ sitioTexto | default: "Ir al sitio web" }}</a>
+      {%- if otroSitio %}
+      <a class="btn btn-secondary" href="{{ otroSitio }}" target="_blank" rel="noopener">{{ otroSitioTexto | default: "Ir al sitio web" }}</a>
+      {%- endif %}
+    </p>
     {%- endif %}
 
     {%- if coleccion and colecciones[coleccion] %}

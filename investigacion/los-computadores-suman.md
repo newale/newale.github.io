@@ -3,6 +3,11 @@ title: "¿Los computadores suman? Revisemos esta operación matemática en la ma
 date: 2026-11-09
 resumen: "Qué pasa, físicamente, cuando un procesador resuelve 2 + 2: voltajes, compuertas, acarreos y calor. No para responder si la máquina suma, sino para ver dónde se juega la pregunta."
 tipo: ensayo
+# La sumadora interactiva de «La suma como compuertas».
+estilos:
+  - /static/css/sumadora.css
+scripts:
+  - /static/js/sumadora.js
 tags:
   - filosofía de la técnica
   - electrónica
@@ -50,6 +55,12 @@ Ahora sí, 2 + 2, columna por columna, de derecha a izquierda:
 | 3 (cuatros) | 0 | 0 | 1 | **1** | 0 |
 
 El resultado se lee de abajo hacia arriba: `100`. Cuatro. Pero lo que de verdad ocurrió fue más humilde: en la segunda columna, dos voltajes altos llegaron a una AND, la AND dejó pasar corriente, y esa corriente viajó hasta la tercera columna, donde una XOR la dejó salir como voltaje alto. Eso es "me llevo uno": una corriente que se desplaza un par de micrómetros hacia la izquierda.
+
+Con cuatro cables por número alcanza para sumar dos dígitos decimales: el resultado más grande, 9 + 9 = 18, cabe en cinco. Acá se puede probar cualquier par, y ver además que no hay una sola manera de armar el circuito. La aritmética es la misma en los cuatro casos; cambian las piezas, cuántas hay y cuánto tardan.
+
+<figure class="sumadora" data-sumadora>
+  <figcaption>Sumadora interactiva de cuatro bits. Necesita JavaScript: si estás en un lector de feeds, ábrela en el sitio.</figcaption>
+</figure>
 
 <!-- completar: foto o video del semisumador armado en el kit, con dos LED (suma y acarreo) -->
 

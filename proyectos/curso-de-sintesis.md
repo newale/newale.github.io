@@ -5,6 +5,7 @@ resumen: "Un curso de la academia de la Tecnocooperativa: de la arquitectura de 
 tipo: proyecto
 orden: 3
 sitio: https://academia.tecnocooperativa.cl/catalogo/sintesis-basica
+sitioTexto: Ir al curso
 tags:
   - música
   - educación

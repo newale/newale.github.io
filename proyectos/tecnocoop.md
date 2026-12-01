@@ -5,6 +5,9 @@ resumen: "Estamos organizando una cooperativa de software y hardware. La primera
 draft: false
 tipo: proyecto
 sitio: https://tecnocoop.aebn.cl
+sitioTexto: Ver el proyecto
+otroSitio: https://tecnocooperativa.cl
+otroSitioTexto: Ir a tecnocooperativa.cl
 orden: 1
 tags:
   - cooperativa
