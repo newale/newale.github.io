@@ -33,7 +33,7 @@ navActiva: inicio
 <section class="franja" aria-labelledby="franja-investigacion">
   <div class="franja-cabecera">
     <h2 class="franja-titulo" id="franja-investigacion"><a href="/investigacion/">{{ portada.investigacion.titulo }}</a></h2>
-    <a class="franja-ver" href="/investigacion/">{{ portada.verTodo }}</a>
+    <a class="btn btn-ghost franja-ver" href="/investigacion/">{{ portada.verTodo }}</a>
   </div>
   <div class="recuadro recuadro-enlazado">
     <div>
@@ -50,7 +50,7 @@ navActiva: inicio
 <section class="franja" aria-labelledby="franja-proyectos">
   <div class="franja-cabecera">
     <h2 class="franja-titulo" id="franja-proyectos"><a href="/proyectos/">{{ portada.proyectos.titulo }}</a></h2>
-    <a class="franja-ver" href="/proyectos/">{{ portada.verTodo }}</a>
+    <a class="btn btn-ghost franja-ver" href="/proyectos/">{{ portada.verTodo }}</a>
   </div>
   {%- assign principal = collections.fichas | first %}
   <div class="recuadro recuadro-enlazado">
@@ -91,7 +91,7 @@ navActiva: inicio
 <section class="franja" aria-labelledby="franja-obra">
   <div class="franja-cabecera">
     <h2 class="franja-titulo" id="franja-obra"><a href="/obra/">{{ portada.obra.titulo }}</a></h2>
-    <a class="franja-ver" href="/obra/">{{ portada.verTodo }}</a>
+    <a class="btn btn-ghost franja-ver" href="/obra/">{{ portada.verTodo }}</a>
   </div>
   <h3 class="franja-subtitulo franja-subtitulo-primero">{{ portada.obra.musica }}</h3>
   <div class="discos">
