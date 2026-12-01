@@ -17,9 +17,7 @@
     {{ content }}
   </main>
 
-  <div class="contenedor">
-    {% include "components/footer.html" %}
-  </div>
+  {% include "components/footer.html" %}
   {%- for script in scripts %}
   <script src="{{ script }}" defer></script>
   {%- endfor %}

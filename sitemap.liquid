@@ -4,12 +4,29 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- comment %}
+  La tesis queda fuera de las colecciones (para no salir en el feed ni en los
+  listados), así que se agrega aparte, una vez por idioma.
+{%- endcomment %}
+{%- for t in soberania %}
+  <url>
+    <loc>{{ site.url }}/soberania-digital/{% if t.codigo != "es" %}{{ t.codigo }}/{% endif %}</loc>
+  </url>
+{%- endfor %}
 {%- for pagina in collections.all %}
 {%- comment %} Los borradores tienen `permalink: false`, así que su url es false. {%- endcomment %}
 {%- if pagina.url %}
   <url>
     <loc>{{ pagina.url | urlAbsoluta }}</loc>
-    <lastmod>{{ pagina.date | isoDate }}</lastmod>
+    {%- comment %}
+      lastmod solo con una fecha escrita en el frontmatter (`revision` o `date`).
+      Sin ella Eleventy usa la fecha del archivo, que en el deploy es la del
+      checkout: le diría a Google que la página cambia en cada push.
+    {%- endcomment %}
+    {%- assign fechaReal = pagina.data.revision | default: pagina.data.date %}
+    {%- if fechaReal %}
+    <lastmod>{{ fechaReal | isoDate }}</lastmod>
+    {%- endif %}
   </url>
 {%- endif %}
 {%- endfor %}

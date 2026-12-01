@@ -3,8 +3,8 @@
 {%- if page.url == "/" -%}{%- assign tituloCompleto = site.titulo | append: " — " | append: site.nombre -%}{%- endif -%}
 {%- assign descripcionPagina = description | default: resumen | default: site.descripcion -%}
 {%- assign urlCanonica = site.url | append: page.url -%}
-{%- assign imagen = imagenSocial | default: site.imagenSocial -%}
-{%- assign urlImagen = site.url | append: imagen -%}
+{%- assign imagenOg = imagenSocial | default: imagen | default: site.imagenSocial -%}
+{%- assign urlImagen = site.url | append: imagenOg -%}
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +13,7 @@
 <meta name="description" content="{{ descripcionPagina }}">
 <meta name="author" content="{{ site.nombre }}">
 <link rel="canonical" href="{{ urlCanonica }}">
-{% if draft %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% if draft %}<meta name="robots" content="noindex, nofollow">{% elsif noindex %}<meta name="robots" content="noindex">{% endif %}
 
 <meta property="og:type" content="{% if layout == 'layouts/entrada.html' %}article{% else %}website{% endif %}">
 <meta property="og:title" content="{{ tituloPagina }}">

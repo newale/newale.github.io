@@ -1,4 +1,5 @@
 <footer class="pie">
+  <div class="contenedor">
   <div class="pie-grilla">
     <div class="pie-firma">
       <p class="pie-marca">AEBN</p>
@@ -20,7 +21,7 @@
   </div>
 
   <p class="pie-creditos">
-    © 2026 AEBN.
+    © {{ "now" | date: "%Y" }} AEBN.
     {% if license == "reservados" %}
     Todos los derechos reservados.
     {% else %}
@@ -31,4 +32,5 @@
     <a href="https://github.com/newale/newale.github.io" target="_blank" rel="noopener">GitHub</a>,
     hecho con <a href="https://www.11ty.dev/" target="_blank" rel="noopener">Eleventy</a>.
   </p>
+  </div>
 </footer>

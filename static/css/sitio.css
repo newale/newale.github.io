@@ -310,8 +310,7 @@ html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: 5rem; } 
 
 .portada-grilla {
   display: grid; grid-template-columns: 1fr; gap: var(--space-8);
-  padding: var(--space-8) 0 var(--space-8);
-  border-bottom: var(--filete);
+  padding: var(--space-8) 0 var(--pad-banda);
 }
 
 .portada-nombre {
@@ -354,8 +353,17 @@ html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: 5rem; } 
   color: var(--color-accent);
 }
 
+/* Secciones como bandas: sin líneas, la jerarquía la dan el fondo y el aire.
+   Las secciones pares van sobre --color-surface; border-image con fill
+   extiende ese fondo a todo el ancho de la ventana sin salir del contenedor
+   (html ya tiene overflow-x: hidden). */
+:root { --pad-banda: clamp(48px, 6vw, 80px); }
+.bloque:nth-of-type(even), .franja:nth-of-type(even) {
+  border-image: conic-gradient(var(--color-surface) 0 0) fill 0 // 0 100vw;
+}
+
 /* Franjas de sección en la portada */
-.franja { padding: var(--space-8) 0; border-bottom: var(--filete); }
+.franja { padding: var(--pad-banda) 0; }
 .franja-cabecera {
   display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap;
   margin-bottom: var(--space-6);
@@ -393,8 +401,7 @@ html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: 5rem; } 
   font-family: var(--font-display); font-style: italic; font-size: var(--text-lg); line-height: 1.35;
 }
 
-.bloque { padding: var(--space-8) 0; }
-.bloque + .bloque { border-top: var(--filete-fino); }
+.bloque { padding: var(--pad-banda) 0; }
 .bloque-titulo {
   font-family: var(--font-display); font-weight: var(--weight-display);
   font-size: var(--text-xl); letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-2);
@@ -495,7 +502,7 @@ a.recuadro:hover .recuadro-titulo { text-decoration: underline; text-decoration-
 
 .card {
   padding: var(--space-4) 0 0; border-radius: 0; background: transparent;
-  border-top: 2px solid var(--color-text); box-shadow: none !important;
+  border-top: 0; box-shadow: none !important;
 }
 .card-kicker { font-family: var(--font-text); font-size: var(--text-sm); color: var(--texto-suave); }
 .card-title { font-family: var(--font-display); font-size: var(--text-lg); letter-spacing: var(--tracking-tight); }
@@ -678,7 +685,7 @@ a.card:hover .card-title { color: var(--color-accent); }
 .pie-nav a, .pie-enlaces a { color: inherit; text-decoration: none; }
 .pie-nav a:hover, .pie-enlaces a:hover { color: var(--color-accent); }
 .pie-creditos {
-  margin-top: var(--space-8) !important; padding-top: var(--space-3); border-top: var(--filete-fino);
+  margin-top: var(--space-8) !important;
   font-size: var(--text-sm); color: var(--texto-suave);
 }
 .pie-creditos a { color: inherit; }
