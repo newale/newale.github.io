@@ -10,15 +10,15 @@ navActiva: investigacion
 
 <section class="bloque" aria-labelledby="tesis">
   <span class="rotulo" id="tesis">{{ paginas.investigacion.tesis.rotulo }}</span>
-  <a class="recuadro" href="/soberania-digital/">
+  <div class="recuadro recuadro-enlazado">
     <div>
-      <h2 class="recuadro-titulo">{{ tesis.titulo }}</h2>
+      <h2 class="recuadro-titulo"><a class="recuadro-enlace" href="/soberania-digital/">{{ tesis.titulo }}</a></h2>
     </div>
     <div>
       <p class="recuadro-texto">{{ paginas.investigacion.tesis.texto }}</p>
-      <span class="leer-mas">{{ paginas.investigacion.tesis.accion }}</span>
+      <p class="recuadro-acciones"><a class="btn btn-primary" href="/soberania-digital/">{{ paginas.investigacion.tesis.accion }}</a></p>
     </div>
-  </a>
+  </div>
 </section>
 
 <section class="bloque" aria-labelledby="colecciones">
@@ -56,9 +56,9 @@ navActiva: investigacion
       <span class="card-kicker">Podcast · audioteca</span>
       <a class="card-title" href="/investigacion/panorama-digital-en-chile/">{{ paginas.investigacion.podcast.nombre }}</a>
       <p class="card-body">{{ paginas.investigacion.podcast.texto }}</p>
-      <p class="card-enlaces">
-        <a class="btn btn-secondary" href="/investigacion/panorama-digital-en-chile/">Ver los episodios</a>
+      <p class="card-enlaces card-enlaces-bloque">
         <a class="btn btn-primary" href="https://audioteca.tecnocooperativa.cl/aebn/panorama-digital-en-chile" target="_blank" rel="noopener">Escuchar en la audioteca</a>
+        <a class="btn btn-secondary" href="/investigacion/panorama-digital-en-chile/">Ver los episodios</a>
       </p>
     </div>
   </div>

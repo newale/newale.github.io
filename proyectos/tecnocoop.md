@@ -4,10 +4,10 @@ date: 2026-10-14
 resumen: "Estamos organizando una cooperativa de software y hardware. La primera pieza ya funciona: Pods Solid, WebID y espacio, un escritorio donde las aplicaciones guardan tus datos donde tú decides."
 draft: false
 tipo: proyecto
-sitio: https://tecnocoop.aebn.cl
-sitioTexto: Ver el proyecto
-otroSitio: https://tecnocooperativa.cl
-otroSitioTexto: Ir a tecnocooperativa.cl
+sitio: https://tecnocooperativa.cl
+sitioTexto: Ir a tecnocooperativa.cl
+otroSitio: https://tecnocoop.aebn.cl
+otroSitioTexto: Ir a tecnocoop.aebn.cl
 orden: 1
 tags:
   - cooperativa

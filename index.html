@@ -35,16 +35,16 @@ navActiva: inicio
     <h2 class="franja-titulo" id="franja-investigacion"><a href="/investigacion/">{{ portada.investigacion.titulo }}</a></h2>
     <a class="franja-ver" href="/investigacion/">{{ portada.verTodo }}</a>
   </div>
-  <a class="recuadro" href="/soberania-digital/">
+  <div class="recuadro recuadro-enlazado">
     <div>
       <span class="rotulo">{{ portada.investigacion.rotulo }}</span>
-      <h3 class="recuadro-titulo">{{ tesis.titulo }}</h3>
+      <h3 class="recuadro-titulo"><a class="recuadro-enlace" href="/soberania-digital/">{{ tesis.titulo }}</a></h3>
     </div>
     <div>
       <p class="recuadro-texto">{{ portada.investigacion.texto }}</p>
-      <span class="leer-mas">{{ portada.investigacion.accion }}</span>
+      <p class="recuadro-acciones"><a class="btn btn-primary" href="/soberania-digital/">{{ portada.investigacion.accion }}</a></p>
     </div>
-  </a>
+  </div>
 </section>
 
 <section class="franja" aria-labelledby="franja-proyectos">
@@ -61,11 +61,11 @@ navActiva: inicio
     <div>
       <p class="recuadro-texto">{{ principal.data.resumen }}</p>
       <p class="recuadro-acciones">
+        {%- if principal.data.sitio %}
+        <a class="btn btn-primary" href="{{ principal.data.sitio }}" target="_blank" rel="noopener">{{ principal.data.sitioTexto | default: portada.proyectos.irSitio }}</a>
+        <a class="btn btn-secondary" href="{{ principal.url }}">{{ principal.data.accionTexto | default: portada.proyectos.verProyecto }}</a>
+        {%- else %}
         <a class="btn btn-primary" href="{{ principal.url }}">{{ principal.data.accionTexto | default: portada.proyectos.verProyecto }}</a>
-        {%- if principal.data.otroSitio %}
-        <a class="btn btn-secondary" href="{{ principal.data.otroSitio }}" target="_blank" rel="noopener">{{ principal.data.otroSitioTexto | default: portada.proyectos.irSitio }}</a>
-        {%- elsif principal.data.sitio %}
-        <a class="btn btn-secondary" href="{{ principal.data.sitio }}" target="_blank" rel="noopener">{{ principal.data.sitioTexto | default: portada.proyectos.irSitio }}</a>
         {%- endif %}
       </p>
     </div>
@@ -110,7 +110,7 @@ navActiva: inicio
     <div class="card">
       <span class="card-title">{{ audio.nombre }}</span>
       <p class="card-body">{{ audio.descripcion }}</p>
-      <p class="card-enlaces">
+      <p class="card-enlaces card-enlaces-bloque">
         <a class="btn btn-primary" href="{{ audio.url }}" target="_blank" rel="noopener">{{ portada.obra.escuchar }}</a>
       </p>
     </div>
