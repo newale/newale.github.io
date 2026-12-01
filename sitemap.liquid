@@ -5,17 +5,13 @@ eleventyExcludeFromCollections: true
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- comment %}
-  La tesis queda fuera de las colecciones (para no salir en el feed ni en los
-  listados), así que se agrega aparte, una vez por idioma.
+  La tesis (/soberania-digital/) no va: es un borrador y lleva noindex. Cuando
+  esté lista, agregarla aquí una vez por idioma (está fuera de collections.all).
 {%- endcomment %}
-{%- for t in soberania %}
-  <url>
-    <loc>{{ site.url }}/soberania-digital/{% if t.codigo != "es" %}{{ t.codigo }}/{% endif %}</loc>
-  </url>
-{%- endfor %}
 {%- for pagina in collections.all %}
 {%- comment %} Los borradores tienen `permalink: false`, así que su url es false. {%- endcomment %}
-{%- if pagina.url %}
+{%- comment %} Los textos marcados `borrador` llevan noindex: tampoco van al sitemap. {%- endcomment %}
+{%- if pagina.url and pagina.data.borrador != true and pagina.data.noindex != true %}
   <url>
     <loc>{{ pagina.url | urlAbsoluta }}</loc>
     {%- comment %}

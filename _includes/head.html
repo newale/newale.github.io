@@ -13,7 +13,7 @@
 <meta name="description" content="{{ descripcionPagina }}">
 <meta name="author" content="{{ site.nombre }}">
 <link rel="canonical" href="{{ urlCanonica }}">
-{% if draft %}<meta name="robots" content="noindex, nofollow">{% elsif noindex %}<meta name="robots" content="noindex">{% endif %}
+{% if draft %}<meta name="robots" content="noindex, nofollow">{% elsif noindex or borrador %}<meta name="robots" content="noindex">{% endif %}
 
 <meta property="og:type" content="{% if layout == 'layouts/entrada.html' %}article{% else %}website{% endif %}">
 <meta property="og:title" content="{{ tituloPagina }}">

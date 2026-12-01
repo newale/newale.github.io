@@ -3,7 +3,7 @@
 module.exports = {
   url: "https://aebn.cl",
   titulo: "AEBN",
-  nombre: "Alejandro E. Bustos Núñez",
+  nombre: "Alejandro Bustos Núñez",
   descripcion:
     "Alejandro Bustos Núñez: investigación en ética de la tecnología, proyectos de software libre y cooperativo, y obra musical y literaria.",
   // Correo de contacto público. Vacío = no se muestra en el pie ni en Trayectoria.

@@ -2,6 +2,7 @@
 title: "La Pradera que nos devora. Horror tecnológico y lucidez desde la estética en el Antropoceno"
 date: 2026-11-01
 resumen: "The Veldt de Bradbury como horror cósmico producido: una tecnología que no nos odia, simplemente funciona. La estética, como tecno-estética, para abrir la caja negra y volver a tejer la técnica con nuestras propias manos."
+description: "The Veldt de Bradbury como horror tecnológico, y la tecno-estética como forma de abrir la caja negra de la técnica."
 draft: false
 imagen: "/static/imagenes/ensayo-pradera/uros-totora.jpg"
 tipo: ensayo

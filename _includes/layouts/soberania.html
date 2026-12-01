@@ -7,6 +7,8 @@
   <meta name="description" content="{{ t.meta.descripcion }}">
   <meta name="author" content="{{ site.nombre }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  {%- comment %} Borrador: fuera de los buscadores hasta la versión final. {%- endcomment %}
+  <meta name="robots" content="noindex">
   {%- for l in soberania %}
   <link rel="alternate" hreflang="{{ l.codigo }}" href="{{ site.url }}{% if l.codigo == 'es' %}/soberania-digital/{% else %}/soberania-digital/{{ l.codigo }}/{% endif %}">
   {%- endfor %}

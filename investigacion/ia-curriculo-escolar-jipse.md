@@ -2,6 +2,7 @@
 title: "IA en el currículo escolar: repensar el diseño desde una ética aplicada"
 date: 2025-10-28
 resumen: "Ponencia con Raúl Zuleta Cortés en las XXIII Jornadas Internacionales de Psicología Educacional (JIPSE): incluir la IA en el currículo es un acto de responsabilidad ética, no una decisión técnica neutral."
+description: "Ponencia en las XXIII JIPSE con Raúl Zuleta Cortés: incluir la IA en el currículo escolar es una decisión ética, no técnica."
 tipo: seminario
 borrador: false
 sitio: /static/documentos/ia-curriculo-escolar-jipse-2025.pdf

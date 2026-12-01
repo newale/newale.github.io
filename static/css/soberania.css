@@ -90,6 +90,11 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 16px 40px; }
 .hero-titulo .nota { font: 15px/1.55 var(--serif); margin: 0 0 6px; }
 .nota-guia { margin-top: 14px !important; }
 .nota-pdf { font-style: italic !important; }
+.aviso-borrador-tesis {
+  display: inline-block; margin: 0 0 14px; padding: 4px 10px;
+  font: 600 14px/1.5 var(--mono); color: var(--tinta);
+  border: 1px solid var(--magenta); background: var(--bg);
+}
 
 /* dedicatoria: cuatro puntos casi invisibles que se abren con un clic */
 .dedicatoria { margin-top: 26px; }
