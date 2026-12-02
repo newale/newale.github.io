@@ -11,7 +11,7 @@ enlaces:
   - { texto: "Por hacer", url: "https://por-hacer.aebn.cl" }
   - { texto: "Hecho", url: "https://hecho.aebn.cl" }
   - { texto: "Escala de notas", url: "https://escala-notas.aebn.cl" }
-  - { texto: "Todas las aplicaciones", url: "/proyectos/#aplicaciones" }
+  - { texto: "Todas las aplicaciones", url: "/proyectos/tecnocoop/#aplicaciones" }
 ---
 **Espacio** es la app con la que los miembros se conectan a la cooperativa. Nace opinada, pero me comprometo con la interoperabilidad: otras apps leen los mismos datos del pod. La cooperativa llama «capacidades», y no «aplicaciones», a sus apps. <mark class="pendiente">[PENDIENTE: explicar la elección del término]</mark>
 

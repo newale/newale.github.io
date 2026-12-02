@@ -29,7 +29,7 @@ Una cooperativa invierte eso: propiedad colectiva, gestión democrática y benef
 
 <!-- completar: cómo nació la idea, quiénes están, por qué ahora -->
 
-## Lo que ya funciona
+<h2 id="aplicaciones">Lo que ya funciona</h2>
 
 La cooperativa todavía no está constituida legalmente, pero la tecnología ya está andando. Los primeros servicios son tres:
 
