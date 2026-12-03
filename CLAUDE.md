@@ -1,0 +1,5 @@
+- Commit scopes must come from the `scope-enum` list in `commitlint.config.js`.
+- A post-commit hook runs `npm run changelog` and amends the commit to add CHANGELOG.md.
+- Preview drafts with `npm run dev`; `npm run build` leaves them out of the site.
+- Set `borrador: false` in an Investigación entry's front matter to publish it.
+- Files in `contenido-soberania/` feed `/soberania-digital/` and are not standalone pages.

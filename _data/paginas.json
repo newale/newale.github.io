@@ -9,21 +9,21 @@
     },
     "colecciones": {
       "titulo": "Colecciones",
-      "bajada": "Textos agrupados por tema, que se van ampliando."
+      "bajada": "Ideas sobre alguna temática que me interese agrupar"
     },
     "seminarios": {
       "titulo": "Seminarios y charlas",
-      "bajada": "Exposiciones que he dado en seminarios y encuentros, con sus materiales."
+      "bajada": "Exposiciones que he dado en seminarios y encuentros"
     },
     "podcast": {
       "titulo": "Podcast",
-      "bajada": "Audio que lleva parte de mi investigación a la actualidad del país.",
+      "bajada": "Audio que lleva parte de mi investigación a la actualidad del país",
       "nombre": "Panorama digital en Chile",
       "texto": "Protección de datos, inteligencia artificial, infraestructura y datacenters."
     },
     "ensayos": {
       "titulo": "Ensayos",
-      "bajada": "Textos que desarrollan una idea de principio a fin, y apuntes de trabajo que se publican por sí solos."
+      "bajada": "Algunas ideas que he desarrollado con el tiempo"
     }
   },
   "proyectos": {

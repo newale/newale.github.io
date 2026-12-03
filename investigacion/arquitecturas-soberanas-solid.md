@@ -1,73 +1,34 @@
 ---
 title: "Hacia nuevas arquitecturas de aplicaciones soberanas"
-date: 2026-09-18
-resumen: "Llevo años haciendo aplicaciones chicas para resolver problemas míos. El backend siempre fue el punto donde se volvían caras y sospechosas. Solid invierte la relación: el dato vive en el pod del usuario y la app es solo una vista."
+date: 2026-12-02
+resumen: "Cuando quise usar por-hacer desde el celular, la solución obvia era montar un backend, aunque eso implicaba mantener un servidor y volver opaco lo que ocurre con mis datos. Este apunte reconstruye cómo Solid me permitió invertir la relación entre la aplicación y los datos, y cómo esa inversión dio origen a la idea de la cooperativa."
 draft: false
 tipo: apunte
+borrador: false
 ---
 
-Hago aplicaciones chicas para resolver problemas míos. `por-hacer` para los pendientes, `hecho` para registrar lo que efectivamente hice, `escala-notas` para <!-- completar: qué resuelve escala-notas -->. Ninguna tiene usuarios que no sean yo, ninguna necesita escalar, ninguna justifica una arquitectura.
+Cuando comencé a construir por-hacer, una aplicación para gestionar una lista de accionables, quise que funcionara sin una API detrás. Desde el inicio me rondaba una pregunta que después resultaría central, y que consistía en saber dónde quería que viviera la información que alimenta el estado de la aplicación. La primera respuesta fue el almacenamiento propio del navegador, mediante la API [LocalStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage), que resolvía el problema sin servidor alguno.
 
-Y sin embargo, todas chocan con el mismo muro: ¿dónde vive el dato?
+## Haciendo la aplicación multidispositivo
 
-## El muro
+Esa solución funcionó hasta que quise abrir mis tareas desde el celular. LocalStorage pertenece a un navegador en un dispositivo, de modo que el estado quedaba encerrado en el computador donde lo había creado. Lo más tentador era escribir una API REST con un backend liviano que guardara la información, pero esa decisión tenía dos costos. El primero era mantener un servidor, una base de datos y un esquema de autenticación para una aplicación que solo uso yo. El segundo era menos evidente, porque al poner los datos detrás de una API propia volvía opaco lo que ocurre con ellos, incluso para mí, y reproducía a escala doméstica la misma arquitectura que critico en las plataformas. En ese punto di por primera vez con el estándar Solid y sus pods.
 
-La respuesta barata es el navegador. Las tres guardan su estado en `localStorage` o IndexedDB, y eso funciona sorprendentemente bien: cero infraestructura, cero costo, cero latencia, cero responsabilidad sobre datos ajenos. Una app estática servida desde un subdominio, y listo.
+## Un pod en una Raspberry Pi
 
-El problema aparece apenas quiero el mismo pendiente en el teléfono. O apenas limpio el navegador. O apenas quiero que `hecho` lea lo que `por-hacer` cerró ayer. El estado no es portable porque no es un dato: es un efecto secundario del navegador donde abrí la app.
-
-La respuesta cara es un backend. Ahí empieza la cadena completa: un servidor, una base de datos, migraciones, autenticación, respaldos, un dominio más que renovar, y —lo que más me incomoda— la custodia. Si algún día una de estas apps la usa otra persona, yo quedo teniendo sus pendientes en mi base de datos. No los quiero. No es humildad, es que no tengo cómo responder por ellos.
-
-Esa es la falsa disyuntiva sobre la que quiero escribir: o el dato es un efecto secundario del navegador, o el dato es propiedad de quien levantó el servidor. Las dos opciones dan por sentado que la capa de datos pertenece a la aplicación.
+Instalé Community Solid Server en una Raspberry Pi, que terminó siendo el primer nodo de la tecnocooperativa. Desde entonces por-hacer guarda mis tareas en mi pod, lo que me permite recuperar y respaldar el estado de la aplicación, que en definitiva son mis tareas, en un lugar bajo mi control. Así conseguí abrir la aplicación desde el celular o desde cualquier navegador sin escribir un backend propiamente tal, puesto que la aplicación solo supone que existe un pod donde leer y escribir.
 
 ## Invertir la relación
 
-Solid propone lo contrario. El dato vive en un **pod**: un espacio de almacenamiento HTTP que pertenece al usuario, con su propia identidad (`WebID`) y sus propios permisos. La aplicación no tiene base de datos. La aplicación pide permiso para leer y escribir en el pod de quien la está usando, y ese permiso es revocable.
+Este diseño importa porque una capacidad central de la cooperativa consiste en que cada miembro tenga un pod y un WebID con los cuales controlar su información. En el modelo habitual el usuario abre una cuenta dentro de la aplicación y le entrega sus datos bajo las condiciones que ella fija. Con Solid la dirección se invierte, ya que el usuario se identifica con su WebID y la aplicación se autentica con esa identidad para leer y escribir en el pod, mientras el usuario conserva la posibilidad de revocar el acceso o cambiar de aplicación sin perder sus datos. La aplicación pasa entonces a ser una utilidad que se ejecuta sobre los datos del pod, y por esa razón en la cooperativa preferimos llamarlas capacidades.
 
-Dicho de otro modo: la app deja de ser el lugar donde el dato vive y pasa a ser una vista sobre un dato que ya existía y que va a seguir existiendo cuando yo deje de mantener la app. Las tres piezas del protocolo son separables —datos, identidad, aplicaciones— y esa separación es el punto entero.
+La inversión tiene consecuencias prácticas inmediatas. Como mis tareas están guardadas como datos estructurados en un lugar al que accedo directamente, puedo analizarlas con cualquier modelo de IA, por ejemplo para saber cuántas completé en la semana, sin pedirle a la aplicación que exporte nada. La interoperabilidad sigue la misma lógica, ya que otras aplicaciones pueden leer esas mismas tareas para otros fines, como análisis, gráficos o presentaciones.
 
-Levanté un pod propio para probarlo en serio. Es notablemente poco: un servidor Solid corriendo en una máquina modesta, un WebID que me identifica, y una estructura de carpetas que puedo mirar con `curl`. La primera vez que abrí `por-hacer` apuntando al pod y después leí exactamente el mismo archivo desde la terminal, sin pasar por la app, entendí qué estaba comprando.
+## Cuánto pesa lo que las empresas saben de mí
 
-```js
-import { fetch } from "@inrupt/solid-client-authn-browser";
+Una pregunta como cuánto pesa la información digital que las empresas tienen de mí resulta difícil o imposible de responder, porque son las mismas empresas las que poseen esa información y las que fijan las condiciones de su extracción, su tratamiento y su explotación comercial. Con un pod la respuesta se vuelve sencilla, pues basta medir cuánto ocupa el pod para saber cuánta información hay. Además puedo ver qué datos usa y crea la aplicación para funcionar, de modo que también los metadatos se vuelven visibles y la aplicación expone su propia operación en el plano de la información.
 
-// El pod es de quien usa la app, no mío.
-const recurso = `${podUrl}por-hacer/pendientes.json`;
+## Qué podemos aprender de esto
 
-const res = await fetch(recurso);          // fetch autenticado con el WebID del usuario
-const pendientes = await res.json();
-```
+El control sobre los datos aparece en este recorrido como una consecuencia de la arquitectura. Cuando el dato reside en un pod que el usuario controla, la pregunta por quién tiene qué información puede responderse inspeccionando un directorio. Esta transparencia, sin embargo, tiene límites que conviene nombrar. El pod muestra lo que las aplicaciones escriben en él, pero una aplicación podría igualmente enviar telemetría o inferencias a otro lugar, de manera que la arquitectura reduce la opacidad sin eliminar la necesidad de confiar en quien programa la aplicación. Del mismo modo, la confianza se desplaza hacia quien opera el servidor donde vive el pod, que en mi caso es una Raspberry Pi administrada por la cooperativa. Por último, la interoperabilidad depende de que distintas aplicaciones acuerden vocabularios comunes para describir los datos, y ese acuerdo tampoco surge de la tecnología por sí sola.
 
-No hay `DATABASE_URL`. No hay tabla `users`. El único identificador que la app maneja es una URL que apunta a un servidor que no controlo.
-
-## La transparencia como condición, no como feature
-
-Acá está lo que más me interesa, y es una tesis sobre diseño más que sobre tecnología.
-
-Una app que guarda datos en un pod ajeno no puede sostenerse sobre la opacidad. Necesita decir, de antemano y de forma legible, qué escribe, dónde lo escribe y con qué forma. Si no lo dice, nadie en su sano juicio le da permiso de escritura sobre su espacio personal. La arquitectura obliga a la declaración; no depende de la buena voluntad del desarrollador ni de una política de privacidad que nadie lee.
-
-Mi instinto inicial fue publicar el JSON Schema de cada app: acá está la forma exacta del dato que escribo, revísala. Solid resuelve eso de una manera más ambiciosa y más incómoda: el contrato no es un esquema privado de mi app, sino un vocabulario compartido —RDF— con formas validables (ShEx o SHACL) y un índice de tipos en el pod que permite que otra aplicación encuentre mis pendientes sin saber nada de `por-hacer`.
-
-La diferencia es concreta. Con JSON Schema, mi app es transparente. Con vocabularios compartidos, mi app es reemplazable: cualquier otra puede leer lo mismo y yo puedo abandonar la mía sin que el usuario pierda nada. La segunda propiedad es la que vale, y es también la más difícil de aceptar para quien escribe la app.
-
-Nada impide guardar JSON plano en un pod —el servidor acepta cualquier archivo— y para empezar es lo razonable. Pero conviene saber que esa decisión cambia la promesa: se conserva la custodia, se pierde la interoperabilidad.
-
-## Lo que Solid no resuelve
-
-Quiero ser preciso porque es fácil entusiasmarse y decir de más.
-
-La app sí ve los datos. Solid no es cifrado extremo a extremo. Cuando autorizo `por-hacer` a leer mi pod, el código de esa app —corriendo en mi navegador, con mi token— accede al contenido completo. Lo que cambia no es el conocimiento, es la custodia: la app no guarda una copia, no acumula, no es el registro de referencia, y yo puedo cortarle el acceso sin pedirle permiso a nadie. Decir "la aplicación jamás conoce tus datos" sería falso; decir "la aplicación nunca los tiene" es exacto.
-
-La infraestructura no desaparece, se muda. Alguien tiene que correr el pod. Lo que gana el modelo es que ese alguien puede ser el propio usuario, o una comunidad que comparte costos, en vez de la empresa dueña de la aplicación. El servidor sigue existiendo; deja de ser condición para usar el software.
-
-El ecosistema es chico y se mueve. Las especificaciones están vivas —hay un esfuerzo en curso por fijar un conjunto estable de versiones para tener contra qué construir— y las bibliotecas cambian. RDF tiene curva de aprendizaje real, el flujo de login con WebID es hostil para cualquiera que no sea técnico, y el pod no ofrece las consultas que uno da por sentadas en una base de datos: filtrar, buscar y paginar quedan del lado del cliente. Para tres apps personales eso es irrelevante. Para algo más grande, no.
-
-## Por qué igual me parece la arquitectura correcta
-
-Porque resuelve mi problema práctico y una incomodidad ética con la misma decisión.
-
-El problema práctico: mis apps dejan de ser prisioneras del navegador donde las abrí, sin que yo tenga que operar un backend. El estado se vuelve un archivo con URL, legible desde la terminal, respaldable con `rsync`, compartible con quien yo decida.
-
-La incomodidad ética: nunca quise quedar custodiando datos de otros como precio de ofrecerles una herramienta útil. Con esta arquitectura ese intercambio desaparece, y desaparece por construcción, no por promesa. La privacidad deja de ser una cláusula que agrego al final y pasa a ser una propiedad del esquema: no puedo filtrar lo que no tengo.
-
-Sospecho que esa es la única forma en que la privacidad se sostiene en el tiempo. Como declaración de intenciones dura hasta el primer cambio de dueño, la primera ronda de inversión, el primer modelo de negocio que necesita datos. Como condición de arquitectura, hay que reescribir el sistema para traicionarla.
+Cada uno de estos límites traslada el problema desde el código hacia la organización. Quién opera los servidores, quién audita las capacidades y quién acuerda los vocabularios son preguntas de gobierno que ninguna especificación técnica resuelve. Ahí encuentro la genealogía de la cooperativa, porque lo que empezó como una forma de sincronizar una lista de tareas terminó exigiendo una manera colectiva de decidir cómo queremos tecnologizarnos, con la infraestructura como su consecuencia.
