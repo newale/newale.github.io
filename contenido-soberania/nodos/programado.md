@@ -5,10 +5,10 @@ corto: "Software"
 concepto: "reversibilidad y lectura"
 conecta: "Criterios 4 y 5 · reversibilidad y lectura del sistema"
 enlaces:
-  - { texto: "espacio", url: "https://tecnocoop.aebn.cl/espacio/" }
-  - { texto: "Notas", url: "https://notas.aebn.cl" }
-  - { texto: "Archivador", url: "https://archivador.aebn.cl" }
-  - { texto: "Por hacer", url: "https://por-hacer.aebn.cl" }
+  - { texto: "espacio", url: "https://tecnocooperativa.cl/espacio/" }
+  - { texto: "Notas", url: "https://notas.tecnocooperativa.cl" }
+  - { texto: "Archivador", url: "https://archivador.tecnocooperativa.cl" }
+  - { texto: "Por hacer", url: "https://por-hacer.tecnocooperativa.cl" }
   - { texto: "Hecho", url: "https://hecho.aebn.cl" }
   - { texto: "Escala de notas", url: "https://escala-notas.aebn.cl" }
   - { texto: "Todas las aplicaciones", url: "/proyectos/tecnocoop/#aplicaciones" }

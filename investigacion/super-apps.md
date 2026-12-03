@@ -35,7 +35,7 @@ En la [tesis](/soberania-digital/) llamo a esto un problema de dominación en el
 
 ## espacio: la super app al revés
 
-Desde que lanzamos [espacio](https://tecnocoop.aebn.cl/espacio/), el escritorio de la [cooperativa](/proyectos/tecnocoop/), me he dado cuenta de que, poco a poco, se está convirtiendo en una super app. Ya tiene archivos, notas, música, un archivador, tareas, un editor de texto y un estudio para publicar música. Se entra con una sola identidad. Todo se ve desde un mismo lugar. Desde afuera, parece lo mismo que critiqué arriba.
+Desde que lanzamos [espacio](https://tecnocooperativa.cl/espacio/), el escritorio de la [cooperativa](/proyectos/tecnocoop/), me he dado cuenta de que, poco a poco, se está convirtiendo en una super app. Ya tiene archivos, notas, música, un archivador, tareas, un editor de texto y un estudio para publicar música. Se entra con una sola identidad. Todo se ve desde un mismo lugar. Desde afuera, parece lo mismo que critiqué arriba.
 
 La diferencia está en dónde viven los datos. En una super app tradicional, la integración ocurre en el servidor de la empresa: los servicios se hablan porque comparten la misma base de datos, y esa base de datos es de ellos. En espacio, la integración ocurre en el **pod** de cada persona, bajo el estándar [Solid](https://solidproject.org/). Las aplicaciones no guardan nada propio: leen y escriben en tu pod, y tu identidad es un WebID que no le pertenece a ninguna de ellas. Lo expliqué con más detalle en [nuevas arquitecturas de aplicaciones soberanas](/investigacion/arquitecturas-soberanas-solid/).
 

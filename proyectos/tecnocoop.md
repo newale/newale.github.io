@@ -6,8 +6,8 @@ draft: false
 tipo: proyecto
 sitio: https://tecnocooperativa.cl
 sitioTexto: Ir a tecnocooperativa.cl
-otroSitio: https://tecnocoop.aebn.cl
-otroSitioTexto: Ir a tecnocoop.aebn.cl
+otroSitio: https://tecnocooperativa.cl
+otroSitioTexto: Ir a tecnocooperativa.cl
 orden: 1
 tags:
   - cooperativa
@@ -15,7 +15,7 @@ tags:
 
 Hace un tiempo escribí sobre [nuevas arquitecturas de aplicaciones soberanas](/investigacion/arquitecturas-soberanas-solid/): la idea de que el dato viva en el pod de cada persona y la aplicación sea solo una vista. Ese texto terminaba en una pregunta práctica: ¿quién sostiene los pods? ¿Quién da la identidad, quién mantiene los servidores, quién hace las aplicaciones?
 
-Mi respuesta es una cooperativa. Se llama **[Tecnocooperativa](https://tecnocoop.aebn.cl)**, Cooperativa para el Espacio Público Digital.
+Mi respuesta es una cooperativa. Se llama **[Tecnocooperativa](https://tecnocooperativa.cl)**, Cooperativa para el Espacio Público Digital.
 
 ## Por qué una cooperativa
 
@@ -35,11 +35,11 @@ La cooperativa todavía no está constituida legalmente, pero la tecnología ya 
 
 - **Pods (Solid)**: un espacio de datos personales bajo el estándar [Solid](https://solidproject.org/). Tu información queda ahí y tú decides quién accede.
 - **WebID**: una identidad abierta en la web, para iniciar sesión en aplicaciones Solid sin crear una cuenta nueva en cada una.
-- **[espacio](https://tecnocoop.aebn.cl/espacio/)**: la app de escritorio de la cooperativa, para Mac, Windows y Linux.
+- **[espacio](https://tecnocooperativa.cl/espacio/)**: la app de escritorio de la cooperativa, para Mac, Windows y Linux.
 
 espacio es la pieza que lo junta todo. Inicias sesión con tu WebID, se conecta a tu pod, y desde ahí abres aplicaciones que leen y guardan en tu pod, no en los servidores de cada aplicación. Cada una solo puede tocar su propia carpeta. Si mañana dejas de usar una aplicación, tus datos siguen ahí.
 
-Trae aplicaciones propias —Archivos, escribir, Estudio para publicar música— y un catálogo de aplicaciones web que se abren adentro: [Notas](https://notas.aebn.cl), [Archivador](https://archivador.aebn.cl), [Música](https://musica.tecnocooperativa.cl) y [Por hacer](https://por-hacer.aebn.cl). Están todas en la [organización de la Tecnocooperativa en GitHub](https://github.com/tecnocoopcl).
+Trae aplicaciones propias —Archivos, escribir, Estudio para publicar música— y un catálogo de aplicaciones web que se abren adentro: [Notas](https://notas.tecnocooperativa.cl), [Archivador](https://archivador.tecnocooperativa.cl), [Música](https://musica.tecnocooperativa.cl) y [Por hacer](https://por-hacer.tecnocooperativa.cl). Están todas en la [organización de la Tecnocooperativa en GitHub](https://github.com/tecnocoopcl).
 
 ## En qué etapa estamos
 

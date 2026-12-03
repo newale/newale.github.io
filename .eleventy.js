@@ -40,7 +40,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("CNAME");
   // Eleventy ignora carpetas con punto por defecto; espacio (la app de
   // escritorio de la cooperativa) descubre las mini-apps de un dominio leyendo
-  // /.well-known/espacio-apps.json — ver tecnocoop.aebn.cl.
+  // /.well-known/espacio-apps.json — ver tecnocooperativa.cl.
   eleventyConfig.addPassthroughCopy(".well-known");
   eleventyConfig.addPassthroughCopy({
     "node_modules/jszip/dist/jszip.min.js": "static/js/vendor/jszip.min.js",

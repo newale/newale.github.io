@@ -18,4 +18,4 @@ tags:
 - [Hablemos de la Ley de Inteligencia Artificial en Chile](https://audioteca.tecnocooperativa.cl/aebn/panorama-digital-en-chile/hablemos-de-la-ley-de-inteligencia-artificial-en-chile)
 - [Actualidad sobre el datacenter de Google en Cerrillos](https://audioteca.tecnocooperativa.cl/aebn/panorama-digital-en-chile/actualidad-sobre-el-datacenter-de-google-en-cerrillos)
 
-También se puede escuchar en cualquier app de podcasts con el [feed RSS de la audioteca](https://status-tc.aebn.cl/audioteca/rss).
+También se puede escuchar en cualquier app de podcasts con el [feed RSS de la audioteca](https://api.tecnocooperativa.cl/audioteca/rss).

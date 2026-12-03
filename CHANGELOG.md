@@ -1,4 +1,4 @@
-## 2.0.0 (2026-12-02)
+## 2.0.0 (2026-12-03)
 
 * fix: adding public in git ([6febb11](https://github.com/newale/newale.github.io/commit/6febb11))
 * fix: base url in react-app ([0722d64](https://github.com/newale/newale.github.io/commit/0722d64))
@@ -24,7 +24,8 @@
 * fix(deploy): usar la versión de Node de .nvmrc en el deploy ([937e77e](https://github.com/newale/newale.github.io/commit/937e77e))
 * fix(hecho): fix bug for pastmidnight tasks ([7932419](https://github.com/newale/newale.github.io/commit/7932419))
 * fix(hecho): updated linting ([ed01b9c](https://github.com/newale/newale.github.io/commit/ed01b9c))
-* fix(main-site): «Todas las aplicaciones» apunta a una sección que existe ([72043f6](https://github.com/newale/newale.github.io/commit/72043f6)), closes [proyectos/#aplicaciones](https://github.com/proyectos//issues/aplicaciones) [proyectos/tecnocoop/#aplicaciones](https://github.com/proyectos/tecnocoop//issues/aplicaciones)
+* fix(main-site): «Todas las aplicaciones» apunta a una sección que existe ([d7b2d44](https://github.com/newale/newale.github.io/commit/d7b2d44)), closes [proyectos/#aplicaciones](https://github.com/proyectos//issues/aplicaciones) [proyectos/tecnocoop/#aplicaciones](https://github.com/proyectos/tecnocoop//issues/aplicaciones)
+* fix(main-site): enlaces a los servicios que se mudaron a tecnocooperativa.cl ([3ba3fd2](https://github.com/newale/newale.github.io/commit/3ba3fd2))
 * fix(main-site): sincronizar package-lock.json con npm 10 ([df25399](https://github.com/newale/newale.github.io/commit/df25399))
 * fix(main-site): volver a sincronizar package-lock.json con npm 10 ([8df6adb](https://github.com/newale/newale.github.io/commit/8df6adb))
 * feat: add CC ([044bc75](https://github.com/newale/newale.github.io/commit/044bc75))
