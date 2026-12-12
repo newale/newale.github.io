@@ -1,6 +1,7 @@
 ---
 title: "Cerrillos, el caso de la tesis: qué más puedes revisar"
 date: 2026-11-13
+draft: true
 resumen: "Un centro de datos de Google, un acuífero bajo estrés hídrico y vecinos que impugnaron el proyecto. Una guía breve de dónde revisar el caso: en la tesis y en la audioteca."
 tipo: apunte
 tags:

@@ -1,6 +1,7 @@
 ---
 title: "¿Los computadores suman? Revisemos esta operación matemática en la materialidad computacional"
 date: 2026-11-09
+draft: true
 resumen: "Qué pasa, físicamente, cuando un procesador resuelve 2 + 2: voltajes, compuertas, acarreos y calor. No para responder si la máquina suma, sino para ver dónde se juega la pregunta."
 tipo: ensayo
 # La sumadora interactiva de «La suma como compuertas».

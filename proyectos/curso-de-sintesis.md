@@ -1,6 +1,7 @@
 ---
 title: "Síntesis sustractiva en VCV Rack"
 date: 2026-11-13
+draft: true
 resumen: "Un curso de la academia de la Tecnocooperativa: de la arquitectura de un sintetizador a su versión modular en VCV Rack, cable por cable."
 tipo: proyecto
 orden: 3

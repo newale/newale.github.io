@@ -1,6 +1,7 @@
 ---
 title: "Panorama digital en Chile"
 date: 2026-11-13
+draft: true
 resumen: "Un programa de podcast sobre lo que está pasando con lo digital en Chile: las leyes de protección de datos y de inteligencia artificial, la infraestructura y la conectividad, y los datacenters."
 tipo: podcast
 sitio: https://audioteca.tecnocooperativa.cl/aebn/panorama-digital-en-chile

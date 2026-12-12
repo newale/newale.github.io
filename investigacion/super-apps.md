@@ -1,6 +1,7 @@
 ---
 title: "La super app que no te encierra"
 date: 2026-11-09
+draft: true
 resumen: "Las super apps prometen todo en un solo lugar a cambio de quedarse con todo. espacio, la app de la cooperativa, se está volviendo una de ellas por otro camino: el de la interoperabilidad."
 tipo: ensayo
 tags:
