@@ -1,6 +1,7 @@
 ---
 title: "Plataforma y aplicación: dos palabras que no son lo mismo"
 date: 2026-11-25
+draft: true
 resumen: "Solemos decir «la app» y «la plataforma» como si fueran sinónimos. Benjamin Bratton, en The Stack, las separa: la plataforma pone las reglas y la arquitectura; la aplicación es la ventana por la que usamos esas reglas. Distinguirlas permite ver dónde se concentra el poder."
 tipo: ensayo
 tags:

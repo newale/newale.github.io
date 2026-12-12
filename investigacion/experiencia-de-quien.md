@@ -1,6 +1,7 @@
 ---
 title: "¿Experiencia de quién? Del usuario a la persona en el diseño"
 date: 2026-11-17
+draft: true
 resumen: "La sigla UX promete diseñar la experiencia de alguien. Pero el «usuario» es una figura que construye el sistema, y la persona queda fuera del diseño cuando la tomamos por evidente. Un recorrido por la filosofía del diseño, con Simondon, para diseñar hacia personas."
 tipo: ensayo
 tags:
