@@ -2,7 +2,7 @@
 title: "Programación tangible: del transistor a la compuerta lógica"
 date: 2026-10-14
 resumen: "¿Y si aprender a programar empezara por tocar el interruptor que lo hace posible? Una exploración con un transistor, un botón y un LED en una protoboard, y después dos transistores en serie que forman una compuerta AND."
-draft: true
+draft: false
 imagen: "/static/imagenes/kit-AND-001.png"
 tipo: proyecto
 orden: 4

@@ -2,7 +2,7 @@
 title: "Tecnocooperativa: una cooperativa para el espacio público digital"
 date: 2026-10-14
 resumen: "Estamos organizando una cooperativa de software y hardware. La primera pieza ya funciona: Pods Solid, WebID y espacio, un escritorio donde las aplicaciones guardan tus datos donde tú decides."
-draft: true
+draft: false
 tipo: proyecto
 sitio: https://tecnocooperativa.cl
 sitioTexto: Ir a tecnocooperativa.cl

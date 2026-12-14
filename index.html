@@ -53,6 +53,7 @@ navActiva: inicio
     <a class="btn btn-ghost franja-ver" href="/proyectos/">{{ portada.verTodo }}</a>
   </div>
   {%- assign principal = collections.fichas | first %}
+  {%- if principal %}
   <div class="recuadro recuadro-enlazado">
     <div>
       <span class="rotulo">{{ portada.proyectos.rotulo }}</span>
@@ -86,6 +87,7 @@ navActiva: inicio
     </div>
     {%- endfor %}
   </div>
+  {%- endif %}
 </section>
 
 <section class="franja" aria-labelledby="franja-obra">
